@@ -1,0 +1,28 @@
+# Static configuration for the churn prediction pipeline.
+# Mirrors the defaults in src/churn_predictor/constants.py.
+# Edit here for quick experimentation; promote stable values back into
+# constants.py once you're happy with them.
+
+data:
+  test_size: 0.2
+  random_state: 42
+  target_column: "Exited"
+  drop_columns: ["RowNumber", "CustomerId", "Surname"]
+
+model:
+  hidden_layer_1_neurons: 64
+  hidden_layer_2_neurons: 32
+  learning_rate: 0.01
+  epochs: 100
+  batch_size: 32
+  early_stopping_patience: 10
+
+hyperparameter_tuning:
+  neurons_grid: [16, 32, 64, 128]
+  layers_grid: [1, 2]
+  epochs_grid: [50, 100]
+  cv_folds: 3
+
+evaluation:
+  classification_threshold: 0.5
+  acceptable_accuracy_score: 0.80

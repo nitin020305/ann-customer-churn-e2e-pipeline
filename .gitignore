@@ -1,0 +1,42 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Artifacts & logs (generated at runtime, not source)
+artifacts/*
+!artifacts/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Legacy single-file pickles/model if regenerated at repo root
+*.pkl
+*.h5
+!notebooks/**/*.pkl
+!notebooks/**/*.h5
+
+# TensorBoard
+logs/fit/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Env vars
+.env

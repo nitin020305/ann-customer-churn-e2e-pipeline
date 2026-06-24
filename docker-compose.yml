@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  churn-predictor:
+    build: .
+    image: churn-predictor:latest
+    container_name: churn-predictor
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./artifacts:/app/artifacts
+    restart: unless-stopped

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <header class="masthead">
+            <div class="masthead__mark">CP</div>
+            <div class="masthead__text">
+                <h1>Customer Churn Predictor</h1>
+                <p>Bank retention risk, scored from account &amp; demographic signals</p>
+            </div>
+        </header>
+
+        <main class="layout">
+            <form class="card form" method="POST" action="/predict">
+                <div class="form__section">
+                    <span class="form__legend">Profile</span>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="geography">Geography</label>
+                            <select id="geography" name="geography" required>
+                                {% for geo in geographies %}
+                                <option value="{{ geo }}">{{ geo }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                {% for g in genders %}
+                                <option value="{{ g }}">{{ g }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="18" max="100" value="35" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form__section">
+                    <span class="form__legend">Account</span>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="credit_score">Credit score</label>
+                            <input type="number" id="credit_score" name="credit_score" min="300" max="900" value="650" required>
+                        </div>
+                        <div class="field">
+                            <label for="tenure">Tenure (years)</label>
+                            <input type="number" id="tenure" name="tenure" min="0" max="15" value="3" required>
+                        </div>
+                        <div class="field">
+                            <label for="num_of_products">Products held</label>
+                            <input type="number" id="num_of_products" name="num_of_products" min="1" max="4" value="1" required>
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="balance">Account balance</label>
+                            <input type="number" id="balance" name="balance" step="0.01" min="0" value="50000" required>
+                        </div>
+                        <div class="field">
+                            <label for="estimated_salary">Estimated salary</label>
+                            <input type="number" id="estimated_salary" name="estimated_salary" step="0.01" min="0" value="75000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form__section">
+                    <span class="form__legend">Engagement</span>
+                    <div class="field-row toggles">
+                        <label class="toggle">
+                            <input type="checkbox" id="has_cr_card" name="has_cr_card" value="1" checked>
+                            <span>Has credit card</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="is_active_member" name="is_active_member" value="1" checked>
+                            <span>Active member</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit">Score this customer</button>
+            </form>
+
+            <aside class="card result {{ 'result--filled' if prediction_text else '' }}">
+                {% if prediction_text %}
+                    {% set is_risk = 'Likely to churn' in prediction_text %}
+                    <span class="result__eyebrow">Prediction</span>
+                    <div class="result__badge {{ 'result__badge--risk' if is_risk else 'result__badge--safe' }}">
+                        {{ 'High risk' if is_risk else 'Low risk' }}
+                    </div>
+                    <p class="result__detail">{{ prediction_text }}</p>
+                {% else %}
+                    <span class="result__eyebrow">Prediction</span>
+                    <p class="result__empty">Fill in the form and submit to see this customer's churn probability.</p>
+                {% endif %}
+            </aside>
+        </main>
+
+        <footer class="footnote">
+            Powered by a Keras ANN trained on the Churn_Modelling dataset.
+        </footer>
+    </div>
+</body>
+</html>
